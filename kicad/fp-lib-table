@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Fechadura")(type "KiCad")(uri "${KIPRJMOD}/Fechadura.pretty")(options "")(descr "Encapsulamentos da fechadura"))
+)

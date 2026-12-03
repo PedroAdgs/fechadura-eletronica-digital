@@ -1,0 +1,4 @@
+76 referências elétricas, 346 pares referência/pino e 352 ilhas PTH/NPTH conferidos contra a netlist e a PCB.
+Excellon: 361 furos metalizados (incluindo 13 vias) e 4 furos mecânicos Ø3,20 mm.
+Gerbers: quatro camadas de cobre, duas máscaras, duas serigrafias e contorno de 130 × 100 mm. Arquivo de camadas coerente.
+Planos: In1.Cu = GND, In2.Cu = +5 V. Todas as 76 referências de montagem constam na BOM da PCB.

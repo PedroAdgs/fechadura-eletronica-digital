@@ -1,0 +1,97 @@
+Fechadura rev 2.0: contatos, janela e driver de J7
+* Modelo de bancada com 5 V e 12 V estabilizados e portas comportamentais.
+* FEC-91: 24 ohms inferidos de 12 V / 0,5 A. A indutancia e varrida
+* em 10, 50 e 150 mH para observar sensibilidade. Nao modela a lingueta.
+V5 rail 0 5
+V12 source 0 12
+* Pedido mantido, segunda tentativa com porta abrindo, terceira com tamper.
+Vreq req 0 PWL(0 0 5 0 5.00001 5 7 5 7.00001 0 17 0 17.00001 5
++ 18.5 5 18.50001 0 29 0 29.00001 5 30.5 5 30.50001 0)
+* Os contatos permanecem abertos ate o fim do pedido.
+Vdoor_hold door_arm 0 PWL(0 5 17.3 5 17.30001 0 19 0 19.00001 5)
+Vtamper_hold tamper_arm 0 PWL(0 5 29.3 5 29.30001 0 31 0 31.00001 5)
+Rup_door rail door_raw 10k
+Rup_tamper rail tamper_raw 10k
+Rfilter_door door_raw door_contact 470
+Rfilter_tamper tamper_raw tamper_contact 470
+Cdoor door_raw 0 100n
+Ctamper tamper_raw 0 100n
+Sdoor door_contact 0 door_arm 0 contact
+Stamper tamper_contact 0 tamper_arm 0 contact
+.model contact sw(ron=0.1 roff=1e9 vt=2.5 vh=0.1)
+Rdoor rail door_closed 1k
+Rtamper rail no_tamper 1k
+Xdoor door_closed door_raw schmitt
+Xtamper no_tamper tamper_raw schmitt
+
+Bunlock unlock 0 v=5*u(v(req)-2.5)*u(v(door_closed)-2.5)*u(v(no_tamper)-2.5)
+R24 unlock coil_time 27k
+C19 rail coil_time 100u
+R25 coil_time coil_sense 10k
+Rwindow rail coil_window 1k
+Xwindow coil_window coil_sense schmitt
+.subckt schmitt out in
+Sinv out 0 in 0 hct
+.model hct sw(ron=10 roff=1e9 vt=1.25 vh=0.45)
+.ends
+
+* V_OH conservador com a carga estatica do gate. Capacitancia equivalente
+* para exercitar a transicao. O switch modela R_DS(on) em regime.
+Bdrive drive 0 v=4.4*u(v(unlock)-2.5)*u(v(coil_window)-2.5)
+R26 drive gate 1.5k
+R28 gate 0 330k
+Cgate gate 0 10n
+.model irlz44n sw(ron=0.035 roff=1e9 vt=3.75 vh=0.05)
+* Aproximacao de Schottky. Os 50 miliohms somam o cobre e as juntas
+* do caminho da placa em cada ramal do ensaio, excluindo a fonte e F1.
+.model d5819 d(is=2u n=1.5 rs=0.07 bv=40 ibv=1m)
+.subckt power plus gate params: inductance=50m
+Rpcb plus load_plus 50m
+Rload load_plus winding 24
+Lload winding drain {inductance}
+Vsense drain flyback 0
+D9 flyback load_plus d5819
+Sswitch flyback 0 gate 0 irlz44n
+.ends
+Xlow source gate power inductance=10m
+Xnom source gate power inductance=50m
+Xhigh source gate power inductance=150m
+
+.control
+tran 100u 32
+meas tran gate_on MIN v(gate) FROM=5.01 TO=5.8
+meas tran steady AVG i(v.xnom.vsense) FROM=5.15 TO=5.8
+meas tran gate_rise WHEN v(gate)=3.8 RISE=1 TD=4.9
+meas tran gate_fall WHEN v(gate)=3.8 FALL=1 TD=5.1
+meas tran drain_peak MAX v(xhigh.flyback) FROM=5.9 TO=6.2
+meas tran coil_low WHEN i(v.xlow.vsense)=0.01 FALL=1 TD=5.5
+meas tran coil_nom WHEN i(v.xnom.vsense)=0.01 FALL=1 TD=5.5
+meas tran coil_high WHEN i(v.xhigh.vsense)=0.01 FALL=1 TD=5.5
+meas tran gate_after_door MAX v(gate) FROM=17.302 TO=18.9
+meas tran gate_after_tamper MAX v(gate) FROM=29.302 TO=30.9
+meas tran gate_before_door MIN v(gate) FROM=17.1 TO=17.2
+meas tran gate_before_tamper MIN v(gate) FROM=29.1 TO=29.2
+meas tran gate_door_off WHEN v(gate)=3.7 FALL=1 TD=17.2
+meas tran gate_tamper_off WHEN v(gate)=3.7 FALL=1 TD=29.2
+let pulse = gate_fall - gate_rise
+let flyback_low = coil_low - gate_fall
+let flyback_nom = coil_nom - gate_fall
+let flyback_high = coil_high - gate_fall
+let door_response = gate_door_off - 17.3
+let tamper_response = gate_tamper_off - 29.3
+print pulse flyback_low flyback_nom flyback_high door_response tamper_response
+if (gate_on < 4) | (steady < 0.49) | (steady > 0.51) | (pulse < 1.05) | (pulse > 1.20)
+  quit 1
+end
+if (drain_peak < 12) | (drain_peak > 13) | (flyback_high < flyback_nom) | (flyback_nom < flyback_low)
+  quit 1
+end
+if (gate_after_door > 0.1) | (gate_after_tamper > 0.1) | (gate_before_door < 4) | (gate_before_tamper < 4)
+  quit 1
+end
+set wr_singlescale
+set wr_vecnames
+wrdata estagio-pcb.dat v(unlock) v(gate) v(xhigh.flyback) i(v.xlow.vsense) i(v.xnom.vsense) i(v.xhigh.vsense)
+quit 0
+.endc
+.end

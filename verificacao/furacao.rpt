@@ -1,0 +1,33 @@
+Drill report for fechadura.kicad_pcb
+Created on 2026-12-01T23:16:24
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  B.Cu                      back
+
+
+Drill file 'fechadura-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (13 holes))
+    T2  0.800mm  0.0315"  (265 holes))
+    T3  0.900mm  0.0354"  (16 holes))
+    T4  0.950mm  0.0374"  (4 holes))
+    T5  1.000mm  0.0394"  (40 holes))
+    T6  1.050mm  0.0413"  (2 holes))
+    T7  1.100mm  0.0433"  (7 holes))
+    T8  1.170mm  0.0461"  (4 holes))
+    T9  1.300mm  0.0512"  (10 holes))
+
+    Total plated holes count 361
+
+
+Drill file 'fechadura-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  3.200mm  0.1260"  (4 holes))
+
+    Total unplated holes count 4

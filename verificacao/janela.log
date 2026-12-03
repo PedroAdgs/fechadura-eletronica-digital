@@ -1,0 +1,24 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: janela da bobina, modelo rc e limiares do schmitt
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+Operating point simulation skipped by 'uic',
+  now using transient initial conditions.
+ Reference value :  1.02355e+01 Reference value :  2.78072e+01
+No. of Data Rows : 74045
+boot_max            =  0.00000e+00 at=  4.00000e+00
+peak_hold           =  5.00000e+00 at=  1.29788e+01
+rise_hold           =  1.20005e+01
+fall_hold           =  1.29790e+01
+after_limit         =  0.00000e+00 at=  1.99997e+01
+before_cancel       =  5.00000e+00 at=  3.21998e+01
+after_cancel        =  0.00000e+00 at=  3.29998e+01
+voltage_at_bound    =  2.14233e+00
+worst_limit         =  5.41759e+00
+pulse_width = 9.784900e-01
+ngspice-47 done

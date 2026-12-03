@@ -1,0 +1,47 @@
+Janela da bobina, modelo RC e limiares do Schmitt
+* O comando lógico e a fonte são estímulos. Os CIs e a bobina não são modelos físicos.
+Vrail rail 0 PWL(0 0 0.020 5 37 5)
+Vreq req 0 PWL(0 5 4 5 4.001 0 12 0 12.001 5 21 5 21.001 0
++ 32 0 32.001 5 32.3 5 32.301 0 37 0)
+Bauth unlock 0 V=V(rail)*u(V(req)-2.5)
+R24 unlock time 27k
+C19 rail time 100u IC=0
+R25 time sense 10k
+Rpull rail window 1k
+Sschmitt window 0 sense 0 hct
+.model hct sw(ron=10 roff=1e9 vt=1.25 vh=0.45)
+Bdrive drive 0 V=V(rail)*u(V(rail)-4.5)*u(V(unlock)-2.8)*u(V(window)-2.5)
+
+* Canto conservador de tempo, com nó inicialmente a -5,1 V.
+Vworst railw 0 5.1
+Vhigh highw 0 3.84
+Rworst highw timew 27.27k
+Cworst railw timew 120u IC=10.2
+Rsense timew sensew 10.5k
+Iinput sensew 0 1u
+
+.control
+tran 0.5m 37 uic
+meas tran boot_max MAX v(drive) FROM=0 TO=4
+meas tran peak_hold MAX v(drive) FROM=12.005 TO=13
+meas tran rise_hold WHEN v(drive)=2.5 RISE=1 TD=11
+meas tran fall_hold WHEN v(drive)=2.5 FALL=1 TD=12.005
+meas tran after_limit MAX v(drive) FROM=18 TO=20
+meas tran before_cancel MAX v(drive) FROM=32.1 TO=32.2
+meas tran after_cancel MAX v(drive) FROM=32.304 TO=33
+meas tran voltage_at_bound FIND v(sensew) AT=5.5
+meas tran worst_limit WHEN v(sensew)=2.1 RISE=1
+if (boot_max > 0.01) | (peak_hold < 4.9) | (voltage_at_bound < 2.1)
+  quit 1
+end
+let pulse_width = fall_hold - rise_hold
+print pulse_width
+if (pulse_width < 0.2) | (pulse_width > 5.5)
+  quit 1
+end
+if (after_limit > 0.01) | (before_cancel < 4.9) | (after_cancel > 0.01) | (worst_limit > 5.5)
+  quit 1
+end
+quit 0
+.endc
+.end

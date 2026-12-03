@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "LED1") (type "KiCad") (uri "${KIPRJMOD}/fechadura.kicad_sym") (options "") (descr "Componentes da fechadura LED1")))

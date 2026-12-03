@@ -1,0 +1,30 @@
+Fechadura rev. 2.0 · Verificação de 01/12/2026
+
+KiCad 10.0.8
+  ERC com zero violações. DRC com zero violações, zero conexões em aberto
+  e zero problemas de paridade com o esquemático.
+  pinagem.py verificou 326 ligações e 11 valores críticos na netlist.
+  interconexoes.py reproduziu a tabela de montagem sem diferenças.
+  A inspeção CAM conferiu pilha, Gerbers e a furação Excellon.
+
+Logisim Evolution 5.0.0
+  Simulação do arquivo .circ. 131.072 combinações comparadas por
+  testes/vetores_logisim.py.
+
+GHDL 6.0.0
+  tb_fechadura passou em 131.072 vetores. tb_ciclo verificou leitura,
+  expiração e botoeira. A síntese de fechadura passou.
+
+Arduino CLI 1.4.1, AVR Boards 1.8.7
+  Teste da ponte em C++ com 65.536 scores, 1.000 IDs e 100 cruzamentos.
+  Temporização, publicação do barramento e falhas UART verificadas.
+  Arduino Nano ATmega328P compilado. Flash 3.858 bytes, RAM 154 bytes.
+
+ngspice 47
+  janela.cir e estagio-pcb.cir passaram nas verificações automáticas.
+  Consultar os logs de saída e simulacao-j7.pdf para as medições.
+
+Limites
+  Os modelos usam portas comportamentais, carga RL estimada e fontes
+  impostas. Conferir alimentação, UART, corrente, temperatura e
+  mecânica com as unidades reais segundo o guia da PCB.

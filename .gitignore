@@ -1,0 +1,9 @@
+/build/
+__pycache__/
+*.kicad_prl
+*.lck
+*-backups/
+/documento/
+/archive/
+/relatorio/
+/entrega/
