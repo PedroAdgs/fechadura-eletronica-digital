@@ -57,6 +57,8 @@ make fabricacao pdf
 | `pcb` | DRC e paridade PCB–esquema em `build/drc.rpt`. |
 | `spice` | Resultados da janela e do estágio completo em `build/janela.log` e `build/estagio-pcb.log`. |
 | `fabricacao` | DRC, Gerbers e furação Excellon em `build/fabricacao-rev3.0/`. |
+| `pcb-smd` | ERC, conferência de pinagem e DRC da variante SMD. |
+| `fabricacao-smd` | CAM, BOM, posições SMD e PDF em `build/smd/`. |
 | `pdf` | Esquemático em `build/fechadura.pdf`. |
 
 Consulte a [validação](validacao.md) para comparar as saídas com os resultados da pré-release. A compilação para o Nano gera o binário localmente. A gravação e o funcionamento da placa são etapas de [bancada](montagem.md).

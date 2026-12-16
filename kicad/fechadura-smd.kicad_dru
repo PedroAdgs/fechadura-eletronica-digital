@@ -1,0 +1,9 @@
+(version 1)
+
+(rule "Entrada e retorno da bobina"
+  (condition "A.NetName == '/12V_IN' || A.NetName == '/D_LOCK'")
+  (constraint track_width (min 1.20mm)))
+
+(rule "Distribuicao de 12 V apos o fusivel"
+  (condition "A.NetName == '/+12V'")
+  (constraint track_width (min 0.75mm)))
