@@ -1,15 +1,29 @@
 # Validação da revisão 3.0
 
-A verificação de engenharia cobre a lógica, a ponte UART, o projeto da placa e os modelos do estágio de potência. Use `make verificar`, `make fabricacao` e `make pdf` a partir do repositório. Os relatórios gerados ficam em `build/`.
+Os resultados a seguir foram reproduzidos a partir do commit `608bc12`, da [pré-release v3.0.0-rc.1](https://github.com/PedroAdgs/fechadura-eletronica-digital/releases/tag/v3.0.0-rc.1). Use o [guia de desenvolvimento](desenvolvimento.md) para repetir as verificações e localizar as saídas do Make.
 
-| Verificação | Resultado |
-|---|---|
-| GHDL 6.0.0 | 33.554.432 vetores de ID, CONF, THRESH, paridade, validade e contatos. Teste de ciclo e síntese concluídos. |
-| Logisim Evolution 5.0.0 | 266.752 vetores no propagador do circuito entregue. Cobertura de todos os IDs com ambas as paridades, limiar e contatos. Cruzamentos adicionais de CONF e THRESH em IDs de fronteira. |
-| UART e GPIO simulados | 4.095 IDs, 65.536 scores e 100 cruzamentos. Inclui latch do 74HC595, expiração do quadro, capacidade e ACKs inválidos. |
+## Resultados de engenharia
+
+| Verificação | Resultado observado |
+| --- | --- |
+| GHDL 6.0.0 | 33.554.432 combinações de ID, CONF, THRESH, paridade, validade e contatos. Teste de ciclo e síntese concluídos. |
+| Logisim Evolution 5.0.0 | 266.752 vetores no propagador do circuito entregue. Cobertura dos IDs com ambas as paridades, mais cruzamentos de CONF, THRESH e controles em pontos de fronteira. |
+| UART e GPIO simulados | 4.095 IDs, 65.536 valores de pontuação e 100 cruzamentos. Inclui latch do 74HC595, expiração, capacidade e ACKs inválidos. |
 | Arduino Nano | Compilação AVR com 4.008 B de programa e 156 B de RAM estática. |
-| KiCad 10.0.8 | ERC e DRC sem violações. Sem conexões pendentes ou divergências PCB/esquemático. 423 ligações e 21 valores verificados no teste de pinagem. |
-| CAM e BOM | 91 referências da BOM e 439 pares referência/pino da netlist coincidem com a placa. Gerbers de nove camadas de saída, contorno de 130 × 130 mm e furação Excellon de 470 PTH e 4 NPTH de 3,20 mm. |
-| ngspice 47 | Pulso de 0,978 s no modelo de janela, com 5,418 s no canto conservador. No estágio completo, pulso de 1,122 s, corrente de 0,498 A, pico de 12,53 V no dreno e cancelamento em 0,37 ms nos modelos de porta e tamper. |
+| KiCad 10.0.8 | ERC e DRC sem violações, conexões pendentes ou divergências PCB–esquema. O teste de pinagem conferiu 423 ligações e 21 valores. |
+| CAM e BOM | 91 referências elétricas e 439 pares referência/pino coincidem com a placa e a netlist. Nove Gerbers, contorno de 130 × 130 mm e furação separada com 470 PTH e quatro NPTH de 3,20 mm. |
+| ngspice 47 | Janela RC de 0,978 s no caso nominal e 5,418 s no canto conservador. Modelo completo com pulso de 1,122 s, corrente de 0,498 A, pico de 12,53 V no dreno e cancelamento do gate em 0,37 ms nos cenários de porta e tamper. |
 
-As medições de fabricação e bancada estão pendentes. A aceitação do lote inclui continuidade, polaridade de C19, 5 V sob carga, reset com carga de teste, comparação de ID0–ID11 com o quadro UART, sequência de validade, corte de J7 e resposta mecânica do fecho. Para validar 4.095 cadastros, selecione um leitor compatível e meça o desempenho de busca em base cheia. O firmware exige ACK completo em até 2,5 s por comando. [Roteiro de montagem](montagem.md)
+## Aceitação de bancada
+
+As etapas abaixo estão pendentes. Registre cada resultado junto à revisão da placa, ao chicote, à fonte, ao modelo do leitor e à unidade do atuador testados.
+
+| Etapa | Evidência a registrar |
+| --- | --- |
+| Placa desenergizada | Continuidade, ausência de curto, orientação dos CIs, polaridades e C19 com positivo em +5 V. |
+| Partida e reset com carga resistiva | Alimentação de 5 V sob carga, níveis iniciais da lógica e traços de UNLOCK, COIL_WINDOW e acionamento em J7 durante partida, reset e queda de tensão. |
+| Leitor e lógica | Mapa do chicote, amplitudes da UART, sequência de VALID_SCAN, comparação de ID0–ID11 com a resposta do leitor e vetos de porta e tamper. |
+| Acionamento | Corrente, transiente do dreno, corte e rearme de J7, temperatura e retorno mecânico da lingueta. |
+| Capacidade biométrica máxima | Busca com 4.095 templates carregados, verificações nas fronteiras da faixa e latência por comando. O firmware exige ACK completo em até 2,5 s. |
+
+[Roteiro de montagem e ensaios](montagem.md) · [Plano do piloto](proposta-piloto.md)

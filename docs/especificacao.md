@@ -2,6 +2,23 @@
 
 O leitor captura e busca a digital na sua própria memória. O Nano valida a resposta UART, converte os campos e publica o quadro. A lógica em 5 V compara a pontuação e verifica o ID, a paridade e os contatos. O atuador é energizado para liberar.
 
+## Fluxo de sinais
+
+```mermaid
+flowchart LR
+    leitor["Leitor biométrico"] <-->|UART| nano["Ponte Arduino Nano"]
+    nano -->|"ID, CONF, PAR e VALID_SCAN"| logica["Núcleo de autorização em 5 V"]
+    controles["DIP, botoeira, reed e tamper"] --> logica
+    logica -->|"AUTH e indicação"| painel["LEDs e display"]
+    logica -->|ALARM| buzzer["Buzzer"]
+    logica -->|UNLOCK| janela["Janela e driver da bobina"]
+    janela -->|COIL_DRIVE| bobina["Atuador em J7"]
+```
+
+O Logisim e o VHDL representam o núcleo e as indicações lógicas. A temporização de corrente em J7 pertence ao [estágio de potência](dimensionamento.md#janela-de-energização-de-j7).
+
+## Contrato de sinais
+
 | Sinal | Largura | Nível ou codificação |
 |---|---:|---|
 | ID | 12 | ID do usuário = página do leitor + 1. Pesos de 1 a 2048. IDs 1–4095 são válidos. Zero é reservado. D8–D11 fornecem ID0–ID3 e U13 fornece ID4–ID11. |
@@ -14,6 +31,8 @@ O leitor captura e busca a digital na sua própria memória. O Nano valida a res
 | TAMPER | 1 | Alto quando o contato de gabinete abre, inclusive por fio partido. |
 | AUTH | 1 | Autorização biométrica anterior aos vetos de porta e gabinete. Acende D11. |
 | UNLOCK, ALARM | 1 cada | Ativos em alto. UNLOCK é o comando lógico e ALARM comanda o buzzer. |
+| COIL_WINDOW | 1 | Alto quando a janela permite energização. |
+| COIL_DRIVE | 1 | Alto quando UNLOCK e COIL_WINDOW permitem condução do driver. |
 | PAR_ERR | 1 | Alto durante leitura com síndrome de paridade alta. |
 | USER_N | 8 | Saída indicativa do HC138 ativa em zero apenas para AUTH=1 e ID entre 1 e 7. Y0 permanece em 1. |
 | SEG | 7 | Alto acende. Ordem a, b, c, d, e, f, g, com a no bit 6. |

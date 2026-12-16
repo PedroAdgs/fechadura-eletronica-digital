@@ -1,22 +1,29 @@
-# Piloto de fechadura por impressão digital
+# Plano de piloto · fechadura por impressão digital
 
 ## Objetivo
 
-Fabricar um lote piloto para medir a viabilidade de uma fechadura educacional com processamento biométrico no leitor e decisão de acesso em lógica digital independente. A revisão 3.0 representa 4.095 usuários com um identificador de 12 bits. O piloto também fornece material reproduzível para ensino de lógica combinacional, interfaces embarcadas e fabricação de PCB.
+Avaliar a viabilidade de fabricar e montar um lote piloto no Instituto Federal. O projeto reúne três atividades de ensino e pesquisa aplicada. O leitor faz a identificação biométrica, a ponte embarcada valida o protocolo e um circuito digital dedicado decide o acesso.
 
-## Escopo
+A revisão 3.0 representa 4.095 usuários com um ID de 12 bits. O número de pessoas atendidas depende da capacidade do leitor e da quantidade de templates por pessoa.
 
-- Fabricar e montar protótipos THT de quatro camadas a partir do projeto KiCad. Confirmar cotação, montagem e fixação com o fabricante antes do lote.
-- Usar um AS608 identificado para ensaiar a cadeia de ponta a ponta com a capacidade do lote. Ensaiar os limites do barramento com quadro UART sintético e leitor desconectado.
-- Qualificar um leitor para a meta de 4.095 usuários. A oferta de pelo menos 4.095 referências, busca 1:N, tempos de resposta com a base cheia, protocolo, consumo e níveis UART são critérios de seleção.
-- Registrar as medidas com carga resistiva e com a FEC-91. Documentar tensão na partida, corrente, corte de pulso, rearme, temperatura e comportamento de porta e gabinete.
+## Etapas e entregas
 
-## Custo e fornecimento
+| Etapa | Entrega | Critério de conclusão |
+| --- | --- | --- |
+| Cotação e preparação | BOM, pacote CAM identificado por versão e proposta de fabricação. | Fabricante confirma quatro camadas, acabamento, furação, dimensões e condições de fornecimento. |
+| Montagem do protótipo | Unidade THT montada e ficha de bancada. | Continuidade, polaridades, 5 V sob carga e partida conferidos com carga de teste em J7. |
+| Integração do leitor | Chicote identificado, registro da UART e casos funcionais. | Leitor AS608 identificado opera dentro da capacidade do lote e a placa responde aos casos de autorização, botão, porta e gabinete. |
+| Ensaio eletromecânico | Traços de tensão e corrente e registro do movimento. | Corte do pulso, rearme, temperatura e retorno da lingueta registrados nas condições da unidade ensaiada. |
+| Capacidade máxima | Relatório com leitor qualificado e base preenchida. | Busca em base com 4.095 templates, conferência de IDs de fronteira e ACK dentro do prazo do firmware. |
 
-O projeto reaproveita Nano, fonte, conectores, contatos, display, LEDs e estágio de potência. A extensão é feita com quatro CIs THT de catálogo e passivos. A área da placa cresce de 130 × 100 mm para 130 × 130 mm. A montagem manual continua viável com soquetes comerciais. Os links a seguir registram referências de compra, sujeitas a confirmação no orçamento do lote. [SN74HC595N na Achei Componentes](https://www.acheicomponentes.com.br/circuito-integrado-sn74hc595n-dip-16-texas) · [SN74HC86N na Nenotech](https://www.nenotech.com.br/produtos/circuito-integrado-sn74hc86n-dip-14/) · [SN74HC688N na DigiKey Brasil](https://www.digikey.com.br/pt/products/detail/texas-instruments/SN74HC688N/376845)
+Os testes de fronteira do barramento podem usar quadros UART sintéticos com o leitor desconectado. A etapa de capacidade máxima exige busca no leitor selecionado. [Resultados já verificados e critérios de bancada](validacao.md)
 
-O módulo B1 da Duodigit é uma referência comercial brasileira de capacidade, com até 5.000 impressões digitais no catálogo. Sua disponibilidade e a integração com J1 e com a ponte exigem avaliação. [Catálogo Duodigit](https://duodigit.com.br/wp-content/uploads/2015/01/Catalogo-sistema-biometrico5.pdf)
+## Recursos e fornecimento
 
-## Resultados esperados
+A expansão reaproveita Nano, conversor, conectores, contatos, display, LEDs e estágio de potência. A PCB passa de 130 × 100 mm para 130 × 130 mm. A lógica de 12 bits acrescenta um SN74HC595N, dois SN74HC86N, um SN74HC688N e passivos. O orçamento deve considerar placa, componentes, montagem, chicotes, gabinete e unidades para ensaio. [BOM da revisão 3.0](bom.md) · [Especificação de fabricação](pcb.md#fabricação)
 
-A entrega do piloto inclui o projeto editável, BOM, Gerbers, furação, firmware, testes de regressão e relatório de bancada. A aceitação de 4.095 cadastros exige preencher e consultar a base do leitor selecionado, medir a latência com a base cheia e verificar os registros nos limites da faixa. A contagem de pessoas pressupõe um template por pessoa. Os testes no GitHub usam dados sintéticos.
+O módulo B1 da Duodigit é uma referência de mercado com até 5.000 impressões digitais no catálogo. A seleção do leitor exige confirmar disponibilidade, busca 1:N, tempos com base cheia, consumo, protocolo e níveis UART compatíveis com a interface. [Catálogo Duodigit](https://duodigit.com.br/wp-content/uploads/2015/01/Catalogo-sistema-biometrico5.pdf)
+
+## Encerramento
+
+O piloto deve entregar fontes editáveis, BOM, arquivos CAM, firmware, testes reproduzíveis e relatório de bancada. O relatório vincula cada resultado à unidade ensaiada, à revisão do projeto e à variante do leitor.
