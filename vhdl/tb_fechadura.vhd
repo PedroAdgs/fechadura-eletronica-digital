@@ -7,7 +7,8 @@ entity tb_fechadura is
 end entity;
 
 architecture teste of tb_fechadura is
-    signal id, conf, thresh, diff : std_logic_vector(3 downto 0) := (others => '0');
+    signal id : std_logic_vector(11 downto 0) := (others => '0');
+    signal conf, thresh, diff : std_logic_vector(3 downto 0) := (others => '0');
     signal par, valid_scan, btn_exit, tamper : std_logic := '0';
     signal door_closed : std_logic := '1';
     signal carry, id_ok, e_par, auth, unlock, alarm, par_err : std_logic;
@@ -38,11 +39,11 @@ begin
         wait for 1 ns;
         assert unlock = '0' and alarm = '0' and seg = "0000000" and user_n = x"FF"
             report "Falha no repouso inicial" severity failure;
-        for i in 0 to 15 loop
+        for i in 0 to 4095 loop
             for c in 0 to 15 loop
                 for threshold in 0 to 15 loop
                     for flags in 0 to 31 loop
-                        id <= std_logic_vector(to_unsigned(i, 4));
+                        id <= std_logic_vector(to_unsigned(i, 12));
                         conf <= std_logic_vector(to_unsigned(c, 4));
                         thresh <= std_logic_vector(to_unsigned(threshold, 4));
                         par <= bit_logico(flags mod 2 = 1);
@@ -55,14 +56,17 @@ begin
                         tamper <= bit_logico(t);
                         wait for 1 ns;
 
-                        ones := flags mod 2 + i mod 2 + (i / 2) mod 2 + (i / 4) mod 2 + i / 8;
+                        ones := flags mod 2;
+                        for bit_index in 0 to 11 loop
+                            ones := ones + (i / (2 ** bit_index)) mod 2;
+                        end loop;
                         bad_parity := ones mod 2 = 1;
-                        allowed := i >= 1 and i <= 7;
+                        allowed := i /= 0;
                         a := valid_scan = '1' and not bad_parity and allowed and c >= threshold;
                         minterm := 8 * boolean'pos(a) + 4 * boolean'pos(b)
                                  + 2 * boolean'pos(p) + boolean'pos(t);
                         user_expected := 255;
-                        if a then
+                        if a and i < 8 then
                             user_expected := 255 - 2 ** i;
                         end if;
                         seg_expected := 0;

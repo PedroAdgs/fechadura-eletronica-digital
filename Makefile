@@ -8,7 +8,7 @@ NGSPICE ?= ngspice
 ARDUINO ?= arduino-cli
 FQBN := arduino:avr:nano:cpu=atmega328
 
-.PHONY: verificar vhdl logisim firmware kicad pcb spice pdf
+.PHONY: verificar vhdl logisim firmware kicad pcb spice pdf fabricacao
 verificar: vhdl logisim firmware kicad pcb spice
 
 vhdl:
@@ -20,8 +20,8 @@ vhdl:
 
 logisim:
 	mkdir -p build
-	java -jar "$(LOGISIM_JAR)" --tty table,binary logisim/fechadura.circ > build/logisim-table.txt
-	python3 testes/vetores_logisim.py build/logisim-table.txt
+	python3 testes/vetores_logisim.py > build/logisim-vetores.txt
+	java -Xmx1g -cp "$(LOGISIM_JAR)" testes/SimulaLogisim.java logisim/fechadura.circ build/logisim-vetores.txt
 
 firmware:
 	mkdir -p build
@@ -49,3 +49,8 @@ spice:
 pdf:
 	mkdir -p build
 	$(KICAD) sch export pdf -o build/fechadura.pdf kicad/fechadura.kicad_sch
+
+fabricacao: pcb
+	mkdir -p build/fabricacao-rev3.0
+	$(KICAD) pcb export gerbers --output build/fabricacao-rev3.0/ --subtract-soldermask --layers F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts kicad/fechadura.kicad_pcb
+	$(KICAD) pcb export drill --output build/fabricacao-rev3.0/ --format excellon --excellon-separate-th --generate-report --report-path build/furacao-rev3.0.rpt kicad/fechadura.kicad_pcb

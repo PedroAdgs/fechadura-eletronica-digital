@@ -6,7 +6,8 @@ entity tb_ciclo is
 end entity;
 
 architecture teste of tb_ciclo is
-    signal id, conf : std_logic_vector(3 downto 0) := x"0";
+    signal id : std_logic_vector(11 downto 0) := x"000";
+    signal conf : std_logic_vector(3 downto 0) := x"0";
     signal par, valid_scan, btn_exit, tamper : std_logic := '0';
     signal door_closed : std_logic := '1';
     signal auth, unlock, alarm, par_err : std_logic;
@@ -25,7 +26,7 @@ begin
     process
     begin
         -- Preparação do quadro com o mesmo espaçamento usado pela ponte.
-        id <= x"5";
+        id <= x"005";
         conf <= x"9";
         wait for 1 ms;
         assert unlock = '0' and user_n = x"FF" and seg = "0000000"
@@ -52,7 +53,7 @@ begin
         assert unlock = '0' and alarm = '1' and seg = "0000000" and user_n = x"FF"
             report "Expiracao com porta aberta e dados ainda presentes" severity failure;
 
-        id <= x"0";
+        id <= x"000";
         conf <= x"0";
         par <= '1';
         door_closed <= '1';

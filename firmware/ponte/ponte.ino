@@ -4,6 +4,12 @@
 
 constexpr uint8_t ID_PINS[] = {8, 9, 10, 11};
 constexpr uint8_t CONF_PINS[] = {A0, A1, A2, A3};
+constexpr uint8_t ID_SER_PIN = 6;
+constexpr uint8_t ID_CLOCK_PIN = 7;
+constexpr uint8_t ID_LATCH_PIN = 12;
+constexpr uint8_t ID_SHIFT_PINS[] = {ID_SER_PIN, ID_CLOCK_PIN, ID_LATCH_PIN};
+constexpr uint8_t ID_OE_N_PIN = A4;
+constexpr uint16_t MAX_USERS = 4095;
 constexpr uint8_t PAR_PIN = 4;
 constexpr uint8_t VALID_PIN = 5;
 constexpr uint8_t FAULT_LED = LED_BUILTIN;
@@ -87,13 +93,24 @@ static bool exchange(const uint8_t *command, uint8_t commandSize,
   return !reader.overflow() && !reader.available();
 }
 
-static void writeData(uint8_t id, uint8_t conf) {
+static void writeData(uint16_t id, uint8_t conf) {
+  // QA carries ID4. Send ID11 first so it reaches QH at the latch edge.
+  for (int8_t bit = 11; bit >= 4; --bit) {
+    digitalWrite(ID_SER_PIN, (id >> bit) & 1);
+    digitalWrite(ID_CLOCK_PIN, HIGH);
+    digitalWrite(ID_CLOCK_PIN, LOW);
+  }
+  digitalWrite(ID_LATCH_PIN, HIGH);
+  digitalWrite(ID_LATCH_PIN, LOW);
+
   uint8_t parity = 0;
   for (uint8_t bit = 0; bit < 4; ++bit) {
     const uint8_t idBit = (id >> bit) & 1;
     digitalWrite(ID_PINS[bit], idBit);
     digitalWrite(CONF_PINS[bit], (conf >> bit) & 1);
-    parity ^= idBit;
+  }
+  for (uint8_t bit = 0; bit < 12; ++bit) {
+    parity ^= (id >> bit) & 1;
   }
   digitalWrite(PAR_PIN, parity);
 }
@@ -114,7 +131,14 @@ static void stopOnFault() {
 void setup() {
   digitalWrite(VALID_PIN, LOW);
   pinMode(VALID_PIN, OUTPUT);
+  digitalWrite(ID_OE_N_PIN, HIGH);
+  pinMode(ID_OE_N_PIN, OUTPUT);
+  for (uint8_t pin : ID_SHIFT_PINS) {
+    digitalWrite(pin, LOW);
+    pinMode(pin, OUTPUT);
+  }
   writeData(0, 0);
+  digitalWrite(ID_OE_N_PIN, LOW);
   for (uint8_t bit = 0; bit < 4; ++bit) {
     pinMode(ID_PINS[bit], OUTPUT);
     pinMode(CONF_PINS[bit], OUTPUT);
@@ -136,8 +160,11 @@ void setup() {
     return;
   }
   capacity = be16(parameters + 5);
-  if (capacity < 8 || capacity > 1000) {
+  if (capacity == 0) {
     stopOnFault();
+  }
+  if (capacity > MAX_USERS) {
+    capacity = MAX_USERS;
   }
 }
 
@@ -209,7 +236,7 @@ void loop() {
   }
 
   const uint16_t score = be16(result + 3);
-  writeData(page > 15 ? 15 : uint8_t(page), score > 255 ? 15 : uint8_t(score >> 4));
+  writeData(page + 1, score > 255 ? 15 : uint8_t(score >> 4));
   delay(1);
   digitalWrite(VALID_PIN, HIGH);
   publishedAt = millis();

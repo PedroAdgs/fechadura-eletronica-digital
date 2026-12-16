@@ -1,5 +1,8 @@
 # Auditoria do material e defesa do circuito
 
+> Documento da [revisão acadêmica 2.0](https://github.com/PedroAdgs/fechadura-eletronica-digital/tree/v2.0). Consulte o [projeto atual](../README.md) para a placa de 12 bits.
+
+
 O enunciado fornecido na disciplina tem 28 páginas. A leitura cobriu a fundamentação, as duas propostas e as seções finais. Os capítulos de Tocci, os arquivos Mermaid e o Markdown citados no PDF não estavam entre os arquivos entregues. Os diagramas incorporados e as tabelas foram conferidos diretamente no PDF.
 
 ## Proposta 1

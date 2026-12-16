@@ -1,11 +1,12 @@
 Grupo;Referências;Qtd;Componente;Footprint KiCad;Especificação ou observação
 PCB;A1;1;Arduino A000005;Module:Arduino_Nano;Nano clássico ATmega328P 5 V, cabeçalho 2 × 15, fileiras a 15,24 mm
 PCB;BZ1;1;Same Sky CPI-2316-5-85T;Fechadura:SameSky_CPI-2316-5-85T;Ativo, 5 V, 15 mA máx. a 5 V, Ø23,5 mm, passo 15 mm
-PCB;C1 C2 C3 C8 C9 C11 C12 C13 C14 C15 C16 C17 C18;13;100 nF;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm;Cerâmico THT X7R, ≥16 V, passo 2,50 mm, corpo ≤5 × 2,5 mm
+PCB;C1 C2 C3 C8 C9 C11 C12 C13 C14 C15 C16 C17 C18 C20 C21 C22 C23;17;100 nF;Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P2.50mm;Cerâmico THT X7R, ≥16 V, passo 2,50 mm, corpo ≤5 × 2,5 mm
 PCB;C5;1;47 µF / ≥16 V;Capacitor_THT:CP_Radial_D6.3mm_P2.50mm;Radial polarizado, Ø6,3 mm máx., passo 2,50 mm
 PCB;C6;1;100 µF / ≥25 V;Capacitor_THT:CP_Radial_D8.0mm_P3.50mm;Radial polarizado, Ø8 mm máx., passo 3,50 mm
 PCB;C19;1;Panasonic EEUFR1A101;Capacitor_THT:CP_Radial_D5.0mm_P2.00mm;100 µF ±20%, 10 V, fuga ≤10 µA, Ø5 mm, passo 2,00 mm. Positivo no pino 1 (+5V)
 PCB;D1 D2 D3 D4 D5 D6 D7 D8;8;LED vermelho THT;LED_THT:LED_D3.0mm;Ø3 mm, passo 2,54 mm, visível a 2 mA, tensão reversa ≥5 V. Pino 1 = cátodo
+PCB;D11;1;LED verde THT;LED_THT:LED_D3.0mm;Ø3 mm, passo 2,54 mm, visível a cerca de 1 mA. Pino 1 = cátodo
 PCB;D9 D10;2;1N5819;Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal;Vishay ou equivalente, Schottky 40 V / 1 A, DO-41, passo formado 10,16 mm
 PCB;DS1;1;Kingbright SC56-11SRWA;Display_7Segment:7SegmentLED_LTS6760_LTS6780;Vermelho, cátodo comum, 1 dígito. Passos 2,54 mm e 15,24 mm entre fileiras
 PCB;F1;1;Cartucho T1,25 A 5 × 20 mm;Fuse:Fuseholder_Clip-5x20mm_Littelfuse_111_Lateral_P18.80x5.00mm_D1.17mm_Horizontal;Retardado, adequado para CC. Montagem em dois clipes na PCB
@@ -21,14 +22,15 @@ PCB;R9 R10 R11 R12 R13 R14 R15;7;1k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P
 PCB;R16 R23 R26;3;1.5k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5% ou melhor, passo 7,62 mm
 PCB;R17;1;560R;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±1%, passo 7,62 mm
 PCB;R24;1;27k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±1%, passo 7,62 mm
-PCB;R25 R38 R39;3;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5% ou melhor, passo 7,62 mm
+PCB;R25 R38 R39 R40 R41 R42 R43;7;10k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5% ou melhor, passo 7,62 mm
 PCB;R27;1;1.2k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5% ou melhor, passo 7,62 mm
 PCB;R28;1;330k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5% ou melhor, passo 7,62 mm
 PCB;R29;1;47k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5% ou melhor, passo 7,62 mm
-PCB;RN1 RN2;2;Bourns 4609X-101-103LF;Resistor_THT:R_Array_SIP9;8×10 kΩ bussed, pino 1 comum, SIP-9, passo 2,54 mm
+PCB;R44;1;2.2k;Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal;Axial 1/4 W, ±5%, passo 7,62 mm
+PCB;RN1 RN2 RN3;3;Bourns 4609X-101-103LF;Resistor_THT:R_Array_SIP9;8×10 kΩ bussed, pino 1 comum, SIP-9, passo 2,54 mm
 PCB;SW1;1;CTS 194-4MST;Button_Switch_THT:SW_DIP_SPSTx04_Piano_CTS_Series194-4MSTN_W7.62mm_P2.54mm;Chave piano SPST ×4, DIP, pares 1–8, 2–7, 3–6, 4–5
 PCB;U1;1;TI SN74HCT14N;Package_DIP:DIP-14_W7.62mm;PDIP-14, passo entre linhas 7,62 mm
-PCB;U2;1;TI SN74HC86N;Package_DIP:DIP-14_W7.62mm;PDIP-14, passo entre linhas 7,62 mm
+PCB;U2 U14 U15;3;TI SN74HC86N;Package_DIP:DIP-14_W7.62mm;PDIP-14, passo entre linhas 7,62 mm
 PCB;U4;1;TI CD74HC283E;Package_DIP:DIP-16_W7.62mm;PDIP-16, passo entre linhas 7,62 mm
 PCB;U5;1;TI CD74HC85E;Package_DIP:DIP-16_W7.62mm;PDIP-16, passo entre linhas 7,62 mm
 PCB;U6 U7;2;TI SN74HC08N;Package_DIP:DIP-14_W7.62mm;PDIP-14, passo entre linhas 7,62 mm
@@ -37,15 +39,18 @@ PCB;U9;1;TI SN74HC02N;Package_DIP:DIP-14_W7.62mm;PDIP-14, passo entre linhas 7,6
 PCB;U10;1;TI SN74HC138N;Package_DIP:DIP-16_W7.62mm;PDIP-16, passo entre linhas 7,62 mm
 PCB;U11;1;TI CD4511BE;Package_DIP:DIP-16_W7.62mm;PDIP-16, passo entre linhas 7,62 mm
 PCB;U12;1;JST B4B-XH-A;Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical;Cabeçalho do módulo externo, JST XH passo 2,50 mm, 4 vias
+PCB;U13;1;TI SN74HC595N;Package_DIP:DIP-16_W7.62mm;Registrador serial com latch, PDIP-16
+PCB;U16;1;TI SN74HC688N;Package_DIP:DIP-20_W7.62mm;Comparador de igualdade, PDIP-20
 Montagem;F1;2;Littelfuse 01110501Z;;Clipes THT 5×20 mm para furação da placa, orientação conforme corpo do fusível
 Montagem;A1;2;Soquete fêmea 1×15;;Passo 2,54 mm. Monte alinhado com o Nano e retire o módulo para soldar
-Montagem;U1 U2 U6 U7 U8 U9;6;Soquete PDIP-14;;7,62 mm entre fileiras
-Montagem;U4 U5 U10 U11;4;Soquete PDIP-16;;7,62 mm entre fileiras
+Montagem;U1 U2 U6 U7 U8 U9 U14 U15;8;Soquete PDIP-14;;7,62 mm entre fileiras
+Montagem;U4 U5 U10 U11 U13;5;Soquete PDIP-16;;7,62 mm entre fileiras
+Montagem;U16;1;Soquete PDIP-20;;7,62 mm entre fileiras
 Montagem;H1 H2 H3 H4;4;Suporte isolante M3;;Furos Ø3,20 mm, arruela ou espaçador isolante
 Externo;U12;1;Módulo ajustável LM2596;;12 V de entrada, saída 5,00 V ≥0,5 A em regime
 Externo;U12;1;JST XHP-4;;Carcaça do chicote do módulo, quatro vias
 Externo;U12;4;Crimp JST SXH-001T-P0.6;;Usar fio compatível, referência AWG22
-Externo;J1;1;AS608 5 V com chicote;;Identificar VIN, GND, TX, RX. UART TTL EF01 57600 8N1
+Externo;J1;1;AS608 ou leitor EF01 qualificado;;Identificar VIN, GND, TX, RX. UART TTL EF01 57600 8N1. AS608 para piloto com capacidade do lote
 Externo;J2 J3 J4;3;Contatos de campo;;Botão NA, reed que fecha com ímã e tamper que fecha com tampa em repouso
 Externo;J6;1;Fonte 12 VCC / 2 A;;Regulada, isolada, conferir polaridade e bitola
 Externo;J7;1;FEC-91 12 VCC;;SKU Usinainfo 09552, 0,5 A, pulso máx. de 10 s

@@ -1,5 +1,8 @@
 # Revisão econômica · 2.0
 
+> Documento da [revisão acadêmica 2.0](https://github.com/PedroAdgs/fechadura-eletronica-digital/tree/v2.0). Consulte o [projeto atual](../README.md) para a placa de 12 bits.
+
+
 A revisão 1.1 é a referência histórica para a comparação abaixo. A revisão 2.0 é a versão publicada neste repositório.
 
 ## Requisitos e simplificações

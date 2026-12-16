@@ -1,5 +1,8 @@
 # Lista de compras · revisão 2.0
 
+> Documento da [revisão acadêmica 2.0](https://github.com/PedroAdgs/fechadura-eletronica-digital/tree/v2.0). Consulte o [projeto atual](../README.md) para a placa de 12 bits.
+
+
 Use a [BOM da PCB](bom-pcb.csv) para comprar componentes da placa. O orçamento abaixo é da montagem em protoboard e inclui os materiais dessa versão.
 
 A referência é a compra de **um protótipo**. Valores em reais são por peça, salvo no bloco de montagem. Cotações consultadas em 26/11/2026, arredondadas quando indicado. Preços de reserva são estimativas para fechar orçamento com o vendedor. Confirme o estoque, a variante, quantidade mínima e o frete pelo CEP antes de pagar.

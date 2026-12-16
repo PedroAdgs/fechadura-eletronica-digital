@@ -4,7 +4,8 @@ use ieee.numeric_std.all;
 
 entity fechadura is
     port (
-        id, conf, thresh : in std_logic_vector(3 downto 0);
+        id : in std_logic_vector(11 downto 0);
+        conf, thresh : in std_logic_vector(3 downto 0);
         par, valid_scan, btn_exit, door_closed, tamper : in std_logic;
         diff : out std_logic_vector(3 downto 0);
         carry, id_ok, e_par, auth, unlock, alarm, par_err : out std_logic;
@@ -24,7 +25,7 @@ begin
     soma <= unsigned('0' & conf) + unsigned('0' & not thresh) + 1;
     diff <= std_logic_vector(soma(3 downto 0));
     carry <= soma(4);
-    id_ok <= '1' when unsigned(id) > 0 and id(3) = '0' else '0';
+    id_ok <= '1' when unsigned(id) > 0 else '0';
 
     auth <= valid_scan and not e_par and id_ok and carry;
     req <= auth or btn_exit;
@@ -34,17 +35,17 @@ begin
     process(all)
     begin
         user_n <= (others => '1');
-        if auth = '1' then
+        if auth = '1' and unsigned(id) < 8 then
             user_n(to_integer(unsigned(id(2 downto 0)))) <= '0';
         end if;
     end process;
 
     with id select bcd <=
-        "1111110" when x"0", "0110000" when x"1",
-        "1101101" when x"2", "1111001" when x"3",
-        "0110011" when x"4", "1011011" when x"5",
-        "0011111" when x"6", "1110000" when x"7",
-        "1111111" when x"8", "1110011" when x"9",
+        "1111110" when x"000", "0110000" when x"001",
+        "1101101" when x"002", "1111001" when x"003",
+        "0110011" when x"004", "1011011" when x"005",
+        "0011111" when x"006", "1110000" when x"007",
+        "1111111" when x"008", "1110011" when x"009",
         "0000000" when others;
     seg <= bcd when valid_scan = '1' else (others => '0');
 end architecture;

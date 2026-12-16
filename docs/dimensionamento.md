@@ -1,10 +1,10 @@
-# Dimensionamento elétrico · revisão 2.0
+# Dimensionamento elétrico · revisão 3.0
 
 ## Alimentação e desacoplamento
 
 J6 recebe 12 VCC regulados, 2 A, de fonte isolada. F1 é um T1,25 A / 5 × 20 mm em porta-fusível em série com o positivo. U12 é um **módulo LM2596 ajustável pré-montado**, com IN+, IN−, OUT+ e OUT−. Ajuste a saída em 5,00 V sem eletrônica conectada e confira 4,90–5,10 V durante o ensaio com carga. O módulo deve fornecer 0,5 A a 5 V com a entrada em 12 V. Essa exigência é do projeto. A corrente impressa em um anúncio de módulo não garante desempenho térmico da placa vendida.
 
-A reserva de 350 mA em 5 V cobre Nano, leitor, CIs, indicadores e buzzer. Com 80% de eficiência, representa cerca de 0,18 A em 12 V. Somada à corrente anunciada de 0,5 A da FEC-91, dá 0,68 A de ordem de grandeza. O fusível retardado deixa margem para a partida. C6, 100 µF / 25 V, fica no ramo protegido de 12 V. C5, 47 µF / 16 V, fica junto à entrada da linha de 5 V nas protoboards. C8, C9 e C11–C18 são 100 nF junto aos dez CIs DIP, um por cápsula. O fio GND da solenoide e o source de Q1 fazem parte do retorno de potência. Ligue o source diretamente ao negativo da fonte, no ponto em que o GND da lógica também se conecta. [Texas Instruments, LM2596](https://www.ti.com/lit/ds/symlink/lm2596.pdf)
+A reserva de 350 mA em 5 V cobre Nano, leitor, CIs, indicadores e buzzer. Com 80% de eficiência, representa cerca de 0,18 A em 12 V. Somada à corrente anunciada de 0,5 A da FEC-91, dá 0,68 A de ordem de grandeza. O fusível retardado deixa margem para a partida. C6, 100 µF / 25 V, fica no ramo protegido de 12 V. C5, 47 µF / 16 V, fica junto à entrada da linha de 5 V nas protoboards. C8, C9, C11–C18 e C20–C23 são 100 nF junto aos quatorze CIs DIP, um por cápsula. O fio GND da solenoide e o source de Q1 fazem parte do retorno de potência. Ligue o source diretamente ao negativo da fonte, no ponto em que o GND da lógica também se conecta. [Texas Instruments, LM2596](https://www.ti.com/lit/ds/symlink/lm2596.pdf)
 
 ## UART, contatos e seletor
 
