@@ -4,6 +4,8 @@ Placa de **130 × 130 mm**, quatro camadas, componentes THT na face superior. O 
 
 ## Fabricação
 
+Use o [pacote CAM da v3.0.0-rc.1](https://github.com/PedroAdgs/fechadura-eletronica-digital/releases/tag/v3.0.0-rc.1) para cotar o piloto. Para gerar o CAM a partir de outra revisão, execute `make fabricacao` no checkout correspondente e identifique o commit no pedido.
+
 | Característica | Especificação |
 |---|---|
 | Material | FR-4, espessura nominal de 1,60 mm, quatro camadas, cobre nominal de 35 µm por camada |
@@ -17,7 +19,7 @@ Pode-se usar a construção padrão de quatro camadas do fabricante para 1,60 mm
 
 ## Montagem
 
-1. Use a lista da PCB e o desenho de montagem do pacote de entrega. Solde primeiro resistores, diodos, soquetes, capacitores e demais peças, por ordem de altura. Monte o Nano nos dois soquetes de 15 vias com o USB voltado para a borda superior. Deixe espaço no gabinete para o plugue. Use as quatro fixações M3 com espaçadores isolantes. [BOM da PCB](bom-pcb.csv)
+1. Use a lista da PCB e as referências da face superior no editor do KiCad. Solde primeiro resistores, diodos, soquetes, capacitores e demais peças, por ordem de altura. Monte o Nano nos dois soquetes de 15 vias com o USB voltado para a borda superior. Deixe espaço no gabinete para o plugue. Use as quatro fixações M3 com espaçadores isolantes. [BOM da PCB](bom-pcb.csv)
 2. Confira os chanfros dos DIPs, o pino comum de RN1/RN2/RN3 e as polaridades. **C19.1 é positivo em +5 V**. C5 e C6 têm o negativo em GND. Para D9 a faixa vai ao +12 V protegido, e para D10 a faixa vai ao +5 V. A aba metálica de Q1 é o dreno. Q2 usa a pinagem C-B-E do BC337-40 da Diotec, com terminais formados para o passo de 2,54 mm. BZ1.1 é positivo. [Interconexões pino a pino](interconexoes.csv)
 3. Monte os dois clipes de F1 com os batentes nas extremidades do cartucho de 5 × 20 mm. Use fusível retardado de 1,25 A. Ajuste o módulo LM2596 a **5,00 V** numa bancada, com o chicote desligado da PCB e a bobina desconectada. Monte o conversor em suporte junto da placa e prenda o chicote. Na primeira energização da PCB, mantenha A1 e o leitor removidos e J7 vazio. Confirme GND comum, ausência de curto, polaridade de J6 e 4,90–5,10 V com carga.
 4. Insira os CIs alinhando o pino 1. Com o Nano fora confirme ID_OE_N alto e todos os bits de ID, CONF, PAR e VALID_SCAN baixos. Verifique R40–R42 em zero. Mantenha os contatos de porta e tamper fechados para a condição normal. Coloque o DIP em repouso. ON aterra NT e representa 1, com pesos 1, 2, 4 e 8 nas posições 1 a 4.
@@ -36,17 +38,9 @@ Pode-se usar a construção padrão de quatro camadas do fabricante para 1,60 mm
 | J7 · fecho | 1 +12 V protegido por F1 · 2 D_LOCK, retorno chaveado |
 | U12 · módulo externo | 1 IN+ (12 V após F1) · 2 IN− · 3 OUT+ (5 V) · 4 OUT− |
 
-## Validação
+## Validação do projeto
 
-| Ensaio | Resultado |
-|---|---|
-| Logisim Evolution 5.0.0 | 266.752 vetores comparados ao contrato |
-| GHDL 6.0.0 | 33.554.432 combinações, teste de ciclo e síntese |
-| Firmware | Teste C++ com 65.536 scores, 4.095 IDs, 100 cruzamentos, temporização e casos de falha. Compilação AVR para Arduino Nano |
-| KiCad 10.0.8 | ERC e DRC sem violações, nenhuma conexão pendente e nenhuma divergência entre PCB e esquemático. Conferência de 423 ligações críticas e 21 valores contra o mapa canônico. A BOM cobre 91 referências e a placa coincide com os 439 pares referência/pino da netlist. |
-| ngspice 47 · partida e janela RC | Gate bloqueado no cenário de rampa de 20 ms com pedido presente. Pulso de 0,978 s no caso nominal do ensaio e 5,418 s no canto conservador. |
-| ngspice 47 · estágio completo de J7 | Com alimentação estabilizada, pulso de 1,122 s, gate de 4,38 V, corrente de 0,498 A e dreno limitado a 12,53 V no modelo. Porta e tamper cancelaram o gate em 0,37 ms no modelo de contatos. |
-| Bancada | A fabricar e medir. A validação física inclui o chicote e a UART do lote AS608, a partida e carga do LM2596, a temperatura e o acionamento mecânico da FEC-91. |
+Os resultados de ERC, DRC, coerência com a netlist e simulação estão no [relatório de validação](validacao.md). O [roteiro de bancada](montagem.md) define os ensaios para o protótipo.
 
 Os dois ensaios SPICE têm condições iniciais diferentes para C19. O ensaio de partida inclui uma rampa de 5 V e rearme finito. O ensaio do estágio parte com alimentação assentada e C19 em equilíbrio. O modelo de carga usa 24 Ω inferidos de 12 V/0,5 A e varre indutâncias de 10, 50 e 150 mH. A corrente simulada cai abaixo de 10 mA em aproximadamente 1,3, 6,2 e 18,7 ms após o corte, respectivamente. A dinâmica mecânica e a indutância real dependem do fecho montado. [Ficha da FEC-91](https://www.usinainfo.com.br/mini-fechadura-eletrica-solenoide/fechadura-eletrica-solenoide-12v-nf-compacta-fec-91-lingueta-superior-8073.html)
 
@@ -58,5 +52,4 @@ Execute `make pcb spice` para repetir DRC e simulações. O desenho 3D usa envel
 - C19 usa o Panasonic EEUFR1A101 de 100 µF / 10 V, fuga máxima de 10 µA, corpo Ø5 mm e passo de 2 mm. [Dados Panasonic](https://industrial.panasonic.com/ww/products/pt/aluminum-cap-lead/models/EEUFR1A101)
 - O porta-fusível na placa usa dois clipes Littelfuse 01110501Z, com 18,80 mm entre os centros dos clipes, 5,00 mm entre os terminais de cada clipe e furação de 1,17 mm. [Datasheet Littelfuse](https://www.littelfuse.com/assetdocs/littelfuse_fuse_clip_111_datasheet?assetguid=b1ca8750-5406-48d2-b921-b86728e90adf)
 - Consulte os mapas mecânicos e de pinos do Nano, do display e do DIP. [Arduino A000005](https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf) · [Kingbright SC56-11SRWA](https://kingbrightusa.com/images/catalog/SPEC/SC56-11SRWA.pdf) · [CTS 194](https://www.ctscorp.com/Files/DataSheets/Switches/DIP-Switches/CTS-Switches-DIP-194-Series-Datasheet.pdf)
-
 - U13 é SN74HC595N PDIP-16. U14/U15 são SN74HC86N PDIP-14. U16 é SN74HC688N PDIP-20. Confira encapsulamento e pinagem antes de aceitar equivalentes. [SN74HC595](https://www.ti.com/lit/ds/symlink/sn74hc595.pdf) · [SN74HC86](https://www.ti.com/lit/ds/symlink/sn74hc86.pdf) · [SN74HC688](https://www.ti.com/lit/ds/symlink/sn74hc688.pdf)

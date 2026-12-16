@@ -1,6 +1,6 @@
 # Revisão econômica · 2.0
 
-> Documento da [revisão acadêmica 2.0](https://github.com/PedroAdgs/fechadura-eletronica-digital/tree/v2.0). Consulte o [projeto atual](../README.md) para a placa de 12 bits.
+> Documento da [revisão acadêmica 2.0](https://github.com/PedroAdgs/fechadura-eletronica-digital/tree/v2.0). Consulte o [projeto atual](../../README.md) para a placa de 12 bits.
 
 
 A revisão 1.1 é a referência histórica para a comparação abaixo. A revisão 2.0 é a versão publicada neste repositório.
@@ -15,7 +15,7 @@ A revisão 1.1 é a referência histórica para a comparação abaixo. A revisã
 | Decisões da 1.1 | TRACO DC/DC específico, supervisor MCP120 com limiar, driver TC4427A, dois MOSFETs e atuador de serviço contínuo. Essas escolhas facilitavam uma aplicação maior e complicavam a compra da maquete. |
 | Revisão 2.0 | LM2596 pré-montado, IRLZ44N direto com corrente de gate limitada, BC337-40 no buzzer, AS608 como compra principal, FEC-91 com janela RC, dois arrays resistivos e resistor comum dos LEDs de usuário. |
 
-Na seção 2.5, o enunciado descreve energização enquanto a expressão da trava for verdadeira. Essa interpretação corresponde a `UNLOCK` no núcleo. A FEC-91 indicada no próprio material tem variantes de varejo com limite de 10 s. A **corrente** agora cessa ao expirar a janela mesmo com `UNLOCK` alto. A porta lógica e o exercício de Karnaugh continuam iguais. A janela tem rearme analógico. Com o botão mantido depois de ligar, solte e aguarde `COIL_WINDOW` alto para liberar. Rampas muito lentas e subtensão deixam de ter o limiar dedicado da 1.1 e precisam ser conferidas no módulo comprado. [Enunciado auditado](auditoria.md) · [Dimensionamento](dimensionamento.md)
+Na seção 2.5, o enunciado descreve energização enquanto a expressão da trava for verdadeira. Essa interpretação corresponde a `UNLOCK` no núcleo. A FEC-91 indicada no próprio material tem variantes de varejo com limite de 10 s. A **corrente** agora cessa ao expirar a janela mesmo com `UNLOCK` alto. A porta lógica e o exercício de Karnaugh continuam iguais. A janela tem rearme analógico. Com o botão mantido depois de ligar, solte e aguarde `COIL_WINDOW` alto para liberar. Rampas muito lentas e subtensão deixam de ter o limiar dedicado da 1.1 e precisam ser conferidas no módulo comprado. [Enunciado auditado](auditoria-rev2.md) · [Dimensionamento](https://github.com/PedroAdgs/fechadura-eletronica-digital/blob/v2.0/docs/dimensionamento.md)
 
 O DIP fecha para GND e entrega diretamente `NOT THRESH` ao HC283, preservando ON como 1 no valor apresentado. Três NOR de U9 viram inversores de ID3, E_PAR e NT. U1 ganha um inversor Schmitt para a janela e U7 usa sua última AND para aplicar a janela ao comando. Isso elimina U3 sem transferir o cálculo ao firmware. U4, U5, U10, U11 e o núcleo de decisão continuam presentes. Logisim, VHDL, firmware e seus testes foram mantidos byte a byte.
 
@@ -52,7 +52,7 @@ Os dois valores separam compra de componentes de frete. A base comum de **R$ 326
 | Buzzer | 8,00 | 2,13 |
 | Subtotal que muda | 209,22 | 62,73 |
 
-Para itens importados da 1.1, adotou-se **R$ 5,50 por US$ 1** como cenário comum e US$ 5,50 de estimativa para o TRACO. Delta US$ 23,72, MCP120 US$ 0,60 e TC4427A US$ 1,78 são referências unitárias. Buzzer e valores avulsos são reservas. Tributos de importação e frete internacional ficam fora do subtotal, portanto a estimativa histórica não representa total desembarcado. Um cenário ilustrativo com quatro entregas nacionais de R$ 20 em cada revisão e mais R$ 80 de logística internacional na 1.1 daria R$ 715,24 ante R$ 468,75. Cupons, compra em lote e CEP mudam esses números. [Delta](https://www.digikey.com/en/products/detail/delta-electronics/DSOL-1151-12C/18661280) · [MCP120](https://br.mouser.com/pt/ProductDetail/Microchip-Technology/MCP120-475HI-TO?qs=YUl711QUJY3nmifS%2FBq1cQ%3D%3D) · [TC4427A](https://www.digikey.com/en/products/detail/microchip-technology/TC4427ACPA/418665) · [Compra 2.0](bom.md)
+Para itens importados da 1.1, adotou-se **R$ 5,50 por US$ 1** como cenário comum e US$ 5,50 de estimativa para o TRACO. Delta US$ 23,72, MCP120 US$ 0,60 e TC4427A US$ 1,78 são referências unitárias. Buzzer e valores avulsos são reservas. Tributos de importação e frete internacional ficam fora do subtotal, portanto a estimativa histórica não representa total desembarcado. Um cenário ilustrativo com quatro entregas nacionais de R$ 20 em cada revisão e mais R$ 80 de logística internacional na 1.1 daria R$ 715,24 ante R$ 468,75. Cupons, compra em lote e CEP mudam esses números. [Delta](https://www.digikey.com/en/products/detail/delta-electronics/DSOL-1151-12C/18661280) · [MCP120](https://br.mouser.com/pt/ProductDetail/Microchip-Technology/MCP120-475HI-TO?qs=YUl711QUJY3nmifS%2FBq1cQ%3D%3D) · [TC4427A](https://www.digikey.com/en/products/detail/microchip-technology/TC4427ACPA/418665) · [Compra 2.0](bom-rev2.md)
 
 ### Dificuldade e compromissos
 
@@ -68,5 +68,4 @@ Na revisão 1.1, conversor, supervisor, driver e atuador davam motivo para busca
 | KiCad 10.0.8 | ERC com 0 violações, 326 ligações e 11 valores críticos checados, CSV reproduzido. Um mutante com as duas ligações de C19 trocadas foi rejeitado pelo teste de pinos. |
 | ngspice 47 | Modelo da janela de 20 ms na partida com pedido mantido, corte após 0,98 s em pedido longo, cancelamento e 5,42 s no canto matemático. A variante com R24 de 270 kΩ falhou na checagem. |
 
-Montagem em bancada e gravação ficam pendentes. A enumeração do Arduino CLI não encontrou placa. A prova física inclui ajuste de 5 V e margem elétrica da UART, ausência de pulso espúrio nas rampas reais, tempo útil e rearme da janela e corrente, temperatura e retorno da lingueta. [Procedimento e critérios](montagem.md)
-
+Montagem em bancada e gravação ficam pendentes. A enumeração do Arduino CLI não encontrou placa. A prova física inclui ajuste de 5 V e margem elétrica da UART, ausência de pulso espúrio nas rampas reais, tempo útil e rearme da janela e corrente, temperatura e retorno da lingueta. [Procedimento e critérios](https://github.com/PedroAdgs/fechadura-eletronica-digital/blob/v2.0/docs/montagem.md)
