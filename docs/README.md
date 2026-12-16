@@ -8,6 +8,7 @@ A documentação da revisão 3.0 acompanha o projeto de 12 bits. Use o [contrato
 | --- | --- |
 | [Especificação](especificacao.md) | Arquitetura, interface UART, sinais e equações do núcleo. |
 | [Placa e fabricação](pcb.md) | Camadas, regras de fabricação, conectores e montagem da PCB. |
+| [PCB compacta SMD](pcb-smd.md) | ATmega328P integrado, ISP e fabricação em 80 × 80 mm. |
 | [BOM](bom.md) e [interconexões](interconexoes.csv) | Lista de peças da placa e relações pino a pino da netlist. |
 | [Dimensionamento](dimensionamento.md) | Alimentação, condicionamento da UART, janela da bobina e modelos elétricos. |
 | [Montagem e ensaios](montagem.md) | Preparação da bancada, verificações de partida, casos funcionais e cadastro. |

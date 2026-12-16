@@ -6,6 +6,8 @@ Projeto de eletrônica digital para pesquisa e ensino. Um leitor biométrico ide
 
 ![Vista isométrica renderizada da PCB rev. 3.0 no KiCad](docs/assets/pcb-rev3.png)
 
+**PCB compacta SMD.** A variante de 80 × 80 mm integra o ATmega328P e mantém o mesmo núcleo de 12 bits. [Projeto e montagem da placa compacta](docs/pcb-smd.md)
+
 ## Como funciona
 
 1. O leitor captura a impressão digital e busca a correspondência na própria base.
